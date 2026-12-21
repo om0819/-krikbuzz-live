@@ -1,0 +1,27 @@
+{
+  "name": "krikbuzz-live",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A real-time cricket match centre.",
+  "packageManager": "pnpm@10.34.3",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm build:shared && pnpm --parallel --filter @krikbuzz/shared --filter @krikbuzz/api --filter @krikbuzz/web dev",
+    "dev:web": "pnpm --filter @krikbuzz/web dev",
+    "dev:api": "pnpm build:shared && pnpm --filter @krikbuzz/api dev",
+    "build": "pnpm -r build",
+    "build:shared": "pnpm --filter @krikbuzz/shared build",
+    "lint": "eslint . && pnpm --filter @krikbuzz/web lint",
+    "typecheck": "pnpm build:shared && pnpm -r typecheck",
+    "test": "pnpm build:shared && pnpm -r test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "globals": "^17.0.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}
